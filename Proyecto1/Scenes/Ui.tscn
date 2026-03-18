@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cpq31kxpevl5c"]
+
+[ext_resource type="Script" uid="uid://3yha5vanqv2n" path="res://Scrips/ui.gd" id="1_ih7qm"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_00y3x"]
+load_path = "res://.godot/imported/coin_.png-92bc56e846782b3ef2c5f19ae83ca733.ctex"
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=914739098]
+script = ExtResource("1_ih7qm")
+
+[node name="Control" type="Control" parent="." unique_id=724183137]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Node2D" type="Node2D" parent="Control" unique_id=1947908098]
+position = Vector2(57, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Node2D" unique_id=1300028650]
+position = Vector2(-25.999998, 52.999992)
+scale = Vector2(5.4000006, 5.4000006)
+texture = SubResource("CompressedTexture2D_00y3x")
+hframes = 12
+
+[node name="Label" type="Label" parent="Control" unique_id=709195566]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 57.0
+offset_top = 3.0
+offset_right = 148.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.05882353, 0.007843138, 0.043137256, 1)
+theme_override_font_sizes/font_size = 75
+text = "00"

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dj1ki3p5l57le"]
+
+[ext_resource type="Texture2D" uid="uid://cqgxufonv5hit" path="res://Assets/Four_Seasons_Platformer_Sprites/Fondo/Isla tropical con enemigos flotantes.png" id="1_3kf3n"]
+[ext_resource type="Script" uid="uid://ctldc7bw3j15x" path="res://Scrips/menu.gd" id="1_6pedr"]
+[ext_resource type="AudioStream" uid="uid://drepuw6gl6c6" path="res://MusicAndSounds/MusicaYSonidos/Musica/POL-spinning-gears-short.wav" id="3_syfuq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6pedr"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_syfuq"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Menu" type="Control" unique_id=1370344862]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6pedr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=376410724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34928304, 0.3044485, 0.72733504, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=720638467]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3kf3n")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=492182268]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.75
+offset_top = -26.5
+offset_right = 80.75
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=784752023]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_6pedr")
+text = "JUGAR"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1777277969]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_syfuq")
+text = "SALIR"
+
+[node name="PolSpinningGearsShort" type="AudioStreamPlayer2D" parent="VBoxContainer" unique_id=11950447]
+position = Vector2(97.75, 683)
+stream = ExtResource("3_syfuq")
+volume_db = 12.754
+autoplay = true
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
